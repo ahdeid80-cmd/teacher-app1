@@ -1,0 +1,68 @@
+<!doctype html>
+<body>
+<header>
+<h1>📚 ساعات التدريس</h1>
+</header>
+
+
+<!-- شاشة اختيار اللغة -->
+<section id="language-screen" class="screen active">
+<h2>اختر اللغة</h2>
+<button onclick="setLanguage('ar')">العربية</button>
+<button onclick="setLanguage('en')">English</button>
+</section>
+
+
+<!-- شاشة إدارة المعاهد -->
+<section id="institutes-screen" class="screen">
+<h2>المعاهد</h2>
+<form id="add-institute-form">
+<input type="text" id="institute-name" placeholder="اسم المعهد" required />
+<select id="institute-type">
+<option value="private">خاص</option>
+<option value="public">رسمي</option>
+</select>
+<select id="institute-currency">
+<option value="LBP">ليرة لبنانية</option>
+<option value="USD">دولار أمريكي</option>
+</select>
+<input type="number" id="hourly-rate" placeholder="أجر الحصة" required />
+<button type="submit">➕ إضافة</button>
+</form>
+<ul id="institutes-list"></ul>
+<button onclick="goToScreen('sessions-screen')">التالي</button>
+</section>
+
+
+<!-- شاشة إدخال الحصص -->
+<section id="sessions-screen" class="screen">
+<h2>إدخال الحصص</h2>
+<form id="add-session-form">
+<input type="date" id="session-date" required />
+<select id="session-institute"></select>
+<input type="number" id="session-count" placeholder="عدد الحصص" required />
+<button type="submit">💾 حفظ</button>
+</form>
+<button onclick="goToScreen('private-summary-screen')">ملخص الخاص</button>
+<button onclick="goToScreen('public-summary-screen')">ملخص الرسمي</button>
+</section>
+
+
+<!-- شاشة ملخص المعاهد الخاصة -->
+<section id="private-summary-screen" class="screen">
+<h2>📊 ملخص المعاهد الخاصة</h2>
+<div id="private-summary"></div>
+<button onclick="goToScreen('sessions-screen')">⬅ رجوع</button>
+</section>
+
+
+<!-- شاشة ملخص المعاهد الرسمية -->
+<section id="public-summary-screen" class="screen">
+<h2>📈 ملخص المعاهد الرسمية</h2>
+<div id="public-summary"></div>
+<button onclick="goToScreen('sessions-screen')">⬅ رجوع</button>
+</section>
+
+
+</body>
+</html>
